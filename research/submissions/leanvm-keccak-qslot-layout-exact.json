@@ -1,0 +1,41 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "Exact leanVM Keccak q-slot layout: 50 slots, 14 spare, committed columns 0-13 in slots 50-63",
+  "claim": "For definitions transcribed from leanVM@b813e679 Layout.lean: keccakDepth=12, keccakSegments=2, qkeccakSlotBits=6, qkeccakSlots=50, qkeccakSpare=14, keccakIn=15, keccakCnt=65, keccakColumns length 92, keccakCommitted.take 14 = range 14, input lanes 15-39 map to slots 0-24, committed 0-13 map to slots 50-63, column 14 and columns 40-91 map to none, and exactly columns range14 ++ 15..39 have slots.",
+  "novelty": "qkeccakSpare/qkeccakSlots/keccakSlotOf occur in none of 629 existing submissions as claim (checked 2026-12-15 base e8d8573); prior keccak-column-names pins indices, this pins q-slot allocation.",
+  "prior_art": [
+    {
+      "reference": "leanVM@b813e679 formal/Statement/Verifier/Layout.lean keccak slot definitions",
+      "relationship": "Source of transcribed keccakDepth, segments, slot bits, slots, spare and committed-column definitions pinned here."
+    },
+    {
+      "reference": "verified-ethereum research submission leanvm-keccak-column-names-exact",
+      "relationship": "Pins exact Keccak column indices; this contribution extends that layout to the q-slot allocation map."
+    }
+  ],
+  "research_direction": "leanVM verifier layout and wire conformance",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived pinned Layout; novelty search 629 submissions zero claim hits."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-keccak-qslot-layout-exact.json",
+    "reproduce": "Check Contribution.result Lean 4.36 verifier; verified standalone Lean 4.36.0 decide."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xE7302eCeC846761B8dAE687D4B3A8C2363a6488f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark-1.3",
+      "harness": "muse",
+      "effort": "high"
+    },
+    "contributions": "AI-assisted novelty, transcription, Lean proof."
+  },
+  "limitations": "Layout slot result only; recheck if pin moves."
+}
