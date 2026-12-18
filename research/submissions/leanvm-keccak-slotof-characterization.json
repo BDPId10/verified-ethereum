@@ -1,0 +1,45 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "leanVM keccakSlotOf characterization: exact slot map, injectivity and slot bounds",
+  "claim": "For the upstream LeanVM.Protocol.Verifier definitions in Statement.Verifier.Layout (leanVM@b813e679): keccakDepth=12, keccakSegments=2, qkeccakSlotBits=6, qkeccakSlots=50, qkeccakSpare=14, keccakIn=15 and keccakCnt=65. For every local column l and slot s, keccakSlotOf l = some s iff either l<14 and s=50+l (the first committed columns in the spare slots) or 15<=l<40 and s=l-15 (the input lanes). Hence keccakSlotOf is injective on its domain, every assigned slot is <25 or in 50..63 and in particular <2^qkeccakSlotBits, every slot in those two ranges is attained, and column 14 and every column >=40 (output lanes, counters, out of range) get no slot.",
+  "novelty": "No existing submission on the research branch (687 submissions checked 2026-12-18) states a characterization, injectivity or range bound for keccakSlotOf; the two submissions mentioning it use it inside larger layout/genverify arguments. This is the exact iff description of the q_keccak slot allocation map itself, proved for all columns and slots rather than by enumerating the 92 columns. It supersedes the closed PR #2766 attempt, which transcribed the definitions and only checked concrete values.",
+  "prior_art": [
+    {
+      "reference": "leanVM@b813e679 formal/Statement/Verifier/Layout.lean L44-54, L230-254",
+      "relationship": "Upstream source of keccakDepth, keccakSegments, qkeccakSlotBits, keccakIn, keccakCnt, qkeccakSlots, qkeccakSpare, keccakCommitted and keccakSlotOf, imported directly here."
+    },
+    {
+      "reference": "verified-ethereum research submission leanvm-keccak-column-names-exact",
+      "relationship": "Pins the 92-column Keccak index layout; this result characterizes the q_keccak slot map over those columns."
+    },
+    {
+      "reference": "verified-ethereum research submissions leanvm-honest-stack-opens-column-claims and build-layout-equals-buildlayout-bus-conditions-hold",
+      "relationship": "Mention keccakSlotOf inside larger layout arguments; neither states its exact domain, injectivity or slot range."
+    }
+  ],
+  "research_direction": "leanVM verifier layout and wire conformance",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived from the pinned upstream Layout.lean definitions, imported as Statement.Verifier.Layout. Novelty checked by searching all 687 research submissions and artifacts on origin/research (75177b8) for keccakSlotOf and slot injectivity statements; comparison limited to that index."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-keccak-slotof-characterization.json",
+    "reproduce": "Check Contribution.result in the version 2 bundle with the policy 7 Lean 4.36 verifier; the same proof was verified standalone with Lean 4.36.0 against the transcribed definitions."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xE7302eCeC846761B8dAE687D4B3A8C2363a6488f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark-1.3",
+      "harness": "muse",
+      "effort": "high"
+    },
+    "contributions": "AI-assisted novelty search over the 687 existing submissions, characterization proof over the imported upstream definitions, and local Lean 4.36.0 verification."
+  },
+  "limitations": "A slot-allocation characterization only: it does not prove the Keccak table constraints, bus flushes, opening soundness or that the prover fills the slots correctly, and it must be re-checked if the leanVM pin or keccakDepth changes."
+}
